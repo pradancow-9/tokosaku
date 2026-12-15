@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toko Saku — Katalog dan catatan usaha dari HP</title><meta name="description" content="Bagikan katalog, catat pesanan, dan pantau uang usaha dari HP.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Toko Saku</a><nav aria-label="Utama"><a href="#fitur">Fitur</a><a href="catalog.html">Contoh Katalog</a><a href="#artikel">Artikel</a><a class="btn sm" href="admin.html">Coba Dashboard</a></nav></div></header>
+<main>
+<section class="hero"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap grid g2" style="position:relative;align-items:center">
+<div><h1 style="font-size:2.3rem">Katalog dan catatan usahamu, dalam satu tempat.</h1>
+<p>Bagikan katalog produk ke pelanggan WhatsApp. Pantau pemasukan dan pengeluaran dari HP.</p>
+<p class="muted">Toko Saku membantu penjual rumahan seperti usaha brownies, kue, dan katering.</p>
+<div class="row"><a class="btn" href="admin.html">Coba Dashboard</a><a href="catalog.html">Lihat Contoh Katalog</a></div></div>
+<div class="grid g2" aria-label="Pratinjau produk"><div class="card"><strong>Katalog</strong><div class="pic">🍫</div><div>Brownies Fudgy Box</div><div class="price">Rp85.000</div></div>
+<div class="card olive"><strong>Arus Kas</strong><p class="muted" style="color:var(--navy)">Pemasukan</p><div class="num">Rp660.000</div><p class="muted" style="color:var(--navy)">Selisih Kas</p><div class="num">Rp255.000</div></div></div></div></section>
+<section id="fitur"><div class="wrap"><h2>Fitur untuk usaha kecil</h2><div class="grid g3">
+<div class="card"><h3>Katalog Online</h3><p>Tampilkan foto, harga, dan stok. Pelanggan memesan lewat WhatsApp.</p></div>
+<div class="card"><h3>Catat Pesanan</h3><p>Catat pesanan yang sudah dikonfirmasi dan tandai lunas saat uang masuk.</p></div>
+<div class="card"><h3>Pantau Arus Kas</h3><p>Lihat pemasukan, pengeluaran, dan selisih kas per periode.</p></div></div></div></section>
+<section><div class="wrap"><h2>Contoh produk</h2><div id="showcase" class="grid g4" aria-live="polite">Memuat…</div><p><a href="catalog.html">Lihat katalog lengkap →</a></p></div></section>
+<section id="artikel"><div class="wrap"><h2>Kabar terbaru</h2><div id="posts" class="grid g3"></div></div></section>
+<section><div class="wrap"><h2>Contoh testimoni</h2><p class="muted">Contoh testimoni fiktif untuk demo.</p><div class="grid g3">
+<figure class="card"><blockquote style="margin:0">“Sekarang saya tahu untung rugi tiap minggu.”</blockquote><figcaption class="muted">Rina — Pemilik toko brownies</figcaption></figure>
+<figure class="card"><blockquote style="margin:0">“Pelanggan tinggal lihat katalog, tidak tanya harga satu-satu.”</blockquote><figcaption class="muted">Hesti — Penjual kue kering</figcaption></figure>
+<figure class="card"><blockquote style="margin:0">“Catatan ongkir dan kemasan jadi rapi.”</blockquote><figcaption class="muted">Joko — Katering rumahan</figcaption></figure></div></div></section>
+</main>
+<footer><div class="wrap"><strong>Toko Saku</strong><p><a href="catalog.html">Katalog</a> · <a href="admin.html">Dashboard</a> · <a href="#fitur">Fitur</a></p><p class="muted">Kontak contoh: halo@tokosaku.example · © 2026 Toko Saku (demo)</p></div></footer>
+<script src="js/store.js"></script>
+<script>
+$('#showcase').innerHTML=DB.products.filter(p=>p.avail).slice(0,4).map(p=>`<div class="card">${pic(p)}<div>${esc(p.name)}</div><div class="price">${rp(p.price)}</div></div>`).join('')||'<p>Belum ada produk.</p>';
+const ps=DB.posts.filter(p=>p.status==='published').sort((a,b)=>b.date.localeCompare(a.date));
+$('#posts').innerHTML=ps.map(p=>`<article class="card"><h3>${esc(p.title)}</h3><p class="muted">${fd(p.date)}</p><p>${esc(p.content)}</p></article>`).join('')||'<p>Belum ada artikel.</p>';
+</script><script type="module" src="js/fx.js"></script></body></html>
